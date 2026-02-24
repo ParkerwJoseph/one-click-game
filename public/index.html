@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Maker AI Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Outfit:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="badge">AI GAME LAB</p>
+        <h1>Build, Run, and Auto-Fix Games</h1>
+        <p>
+          Generate browser games with OpenAI, Anthropic, or Gemini. If your game crashes, the app can send the
+          error back to AI, patch the code, and re-run instantly.
+        </p>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <h2>Generator</h2>
+
+          <label>
+            Provider
+            <select id="providerSelect">
+              <option value="openai">OpenAI (ChatGPT)</option>
+              <option value="anthropic">Anthropic (Claude)</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </label>
+
+          <label>
+            Model
+            <input id="modelInput" type="text" placeholder="gpt-5.2-codex" />
+          </label>
+
+          <label>
+            API Key (optional if set in server .env)
+            <input id="apiKeyInput" type="password" placeholder="Paste provider key" autocomplete="off" />
+          </label>
+
+          <label>
+            Game Idea
+            <textarea
+              id="ideaInput"
+              rows="6"
+              placeholder="Example: A neon hover-bike game where I dodge traffic, collect batteries, and race the clock."
+            ></textarea>
+          </label>
+
+          <div class="button-row">
+            <button id="generateBtn" class="primary">Generate Game</button>
+            <button id="runBtn" class="secondary">Run Current Code</button>
+          </div>
+          <button id="forceStartBtn" class="tertiary block-btn">Force Start / Fix Buttons</button>
+
+          <div class="autofix-card">
+            <div class="autofix-header">
+              <h3>Auto-Fix Runtime Errors</h3>
+              <label class="switch">
+                <input id="autoFixToggle" type="checkbox" checked />
+                <span>Enabled</span>
+              </label>
+            </div>
+            <label>
+              Max Fix Attempts
+              <input id="maxAttemptsInput" type="number" min="1" max="10" value="3" />
+            </label>
+            <button id="manualFixBtn" class="tertiary">Fix Last Error Now</button>
+          </div>
+
+          <div class="status">
+            <h3>Status Log</h3>
+            <ul id="statusLog"></ul>
+          </div>
+        </aside>
+
+        <section class="panel editor-preview">
+          <div class="editor-pane">
+            <div class="panel-header">
+              <h2>Game Code</h2>
+              <span id="activeModelLabel" class="chip">No model yet</span>
+            </div>
+            <textarea id="codeArea" spellcheck="false"></textarea>
+          </div>
+
+          <div class="preview-pane">
+            <div class="panel-header">
+              <h2>Live Game</h2>
+              <span id="runtimeState" class="chip good">Idle</span>
+            </div>
+            <iframe
+              id="gameFrame"
+              title="Generated Game"
+              sandbox="allow-scripts allow-modals allow-pointer-lock"
+              tabindex="0"
+            ></iframe>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
